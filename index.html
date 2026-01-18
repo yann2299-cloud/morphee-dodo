@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morphée - Routine Dodo</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121212">
+    <style>
+        :root {
+            --bg: #121212;
+            --card: #1e1e26;
+            --accent: #9d8df1;
+            --text: #e0e0e0;
+            --text-dim: #a0a0a0;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h1 { font-weight: 300; margin-bottom: 2rem; color: var(--accent); }
+        label { display: block; margin-bottom: 10px; color: var(--text-dim); }
+        input[type="time"] {
+            background: #2a2a35;
+            border: 1px solid #3f3f4e;
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            width: 100%;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        button {
+            background: var(--accent);
+            color: #121212;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 10px;
+        }
+        button:active { transform: scale(0.98); }
+        .result {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #3f3f4e;
+            display: none;
+        }
+        .bedtime-option {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Morphée</h1>
+    <label for="wake-time">Heure du réveil demain :</label>
+    <input type="time" id="wake-time" value="07:00">
+    <button onclick="calculateRoutine()">Générer ma routine dodo</button>
+    <div id="result" class="result">
+        <p>Heure de coucher idéale :</p>
+        <div class="bedtime-option" id="bedtime">--:--</div>
+    </div>
+</div>
+<script>
+function calculateRoutine() {
+    const wakeValue = document.getElementById('wake-time').value;
+    const [h, m] = wakeValue.split(':');
+    let d = new Date();
+    d.setHours(h);
+    d.setMinutes(m);
+    d.setMinutes(d.getMinutes() - 465);
+    document.getElementById('bedtime').innerText =
+        d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('result').style.display = 'block';
+}
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
